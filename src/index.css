@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-base text-ink-100;
+    background-color: #08090d;
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, rgba(124, 58, 237, 0.08), transparent 60%),
+      radial-gradient(1000px 500px at -10% 10%, rgba(6, 182, 212, 0.06), transparent 55%);
+    background-attachment: fixed;
+  }
+  canvas {
+    background-color: #0c0e14 !important;
+  }
+  * {
+    border-color: #252832;
+  }
+  ::selection {
+    background: rgba(139, 92, 246, 0.35);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-border bg-base-surface;
+  }
+  .panel-elevated {
+    @apply rounded-xl border border-border bg-base-elevated;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-violet-600 px-4 py-2 text-white shadow-glow hover:bg-violet-500;
+  }
+  .btn-secondary {
+    @apply btn border border-border bg-base-elevated px-4 py-2 text-ink-100 hover:border-border-strong hover:bg-base-hover;
+  }
+  .btn-ghost {
+    @apply btn px-3 py-2 text-ink-300 hover:bg-base-hover hover:text-ink-100;
+  }
+  .input {
+    @apply w-full rounded-lg border border-border bg-base-elevated px-3 py-2 text-sm text-ink-100 placeholder:text-ink-400 focus:border-violet-500/70 focus:outline-none focus:ring-1 focus:ring-violet-500/40;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-ink-400;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-base-elevated px-2.5 py-1 text-xs text-ink-200;
+  }
+  .nav-item {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-ink-300 transition-all duration-150 hover:bg-base-hover hover:text-ink-50;
+  }
+  .nav-item-active {
+    @apply bg-violet-600/10 text-ink-50 hover:bg-violet-600/15;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #343744 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #343744;
+    border-radius: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Light theme overrides */
+.theme-light body {
+  background-color: #f4f5f9;
+  background-image:
+    radial-gradient(1100px 550px at 85% -5%, rgba(124, 58, 237, 0.09), transparent 58%),
+    radial-gradient(900px 500px at -5% 12%, rgba(6, 182, 212, 0.07), transparent 55%),
+    radial-gradient(700px 450px at 50% 100%, rgba(139, 92, 246, 0.04), transparent 60%);
+  color: #0f172a;
+}
+.theme-light .bg-base {
+  background-color: #f4f5f9;
+}
+.theme-light .bg-base-surface {
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+}
+.theme-light .bg-base-elevated {
+  background-color: #f1f3f8;
+}
+.theme-light .bg-base-hover {
+  background-color: #e6e9f2;
+}
+.theme-light .text-ink-100,
+.theme-light .text-ink-50 {
+  color: #0f172a;
+}
+.theme-light .text-ink-200 {
+  color: #334155;
+}
+.theme-light .text-ink-300 {
+  color: #475569;
+}
+.theme-light .text-ink-400 {
+  color: #64748b;
+}
+.theme-light .text-ink-500 {
+  color: #94a3b8;
+}
+.theme-light .border-border {
+  border-color: #e2e6ef;
+}
+.theme-light .border-border-subtle {
+  border-color: #edf0f5;
+}
+.theme-light .border-border-strong {
+  border-color: #cbd5e1;
+}
+.theme-light .input {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #dbe0ea;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.theme-light .btn-secondary {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #dbe0ea;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.theme-light .btn-secondary:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+.theme-light .chip {
+  background-color: #f8fafc;
+  border-color: #e2e6ef;
+  color: #334155;
+}
+.theme-light .scrollbar-thin {
+  scrollbar-color: #cbd5e1 transparent;
+}
+.theme-light .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+/* Theme-aware studio layout surfaces */
+.studio-sidebar {
+  background: linear-gradient(180deg, #0d0b1e 0%, #0a0916 55%, #080812 100%);
+  border-color: #1e2030;
+}
+.theme-light .studio-sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #faf9ff 60%, #f5f3ff 100%);
+  border-color: #e5e8f0;
+  box-shadow: 4px 0 24px -18px rgba(15, 23, 42, 0.14);
+}
+
+.studio-topbar {
+  background: rgba(10, 9, 22, 0.88);
+  border-color: #1e2030;
+}
+.theme-light .studio-topbar {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: #e5e8f0;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03), 0 8px 24px -20px rgba(15, 23, 42, 0.12);
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, #0d0a1e 0%, #100e26 52%, #080716 100%);
+  border-color: rgba(139, 92, 246, 0.24);
+  box-shadow: 0 20px 50px -30px rgba(124, 58, 237, 0.45);
+}
+.theme-light .hero-banner {
+  background: linear-gradient(135deg, #ffffff 0%, #f4f0ff 52%, #ecfeff 100%);
+  border-color: rgba(124, 58, 237, 0.18);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 20px 44px -24px rgba(124, 58, 237, 0.22);
+}
+
+/* Keep 3D viewport floating toolbars sleek & legible over the dark WebGL canvas in both themes */
+.viewer-hud-pill {
+  background: rgba(13, 16, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+}
+.viewer-hud-pill button:not(.viewer-hud-active):hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.viewer-hud-active {
+  background: rgba(124, 58, 237, 0.3) !important;
+  color: #ddd6fe !important;
+}
